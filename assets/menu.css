@@ -1,0 +1,64 @@
+/*
+ * Accessible Restaurant Menus: basic styles. They take the theme's fonts and colors; turn them off
+ * in Menus › Settings when the theme styles the menus itself.
+ */
+.armenus-menu { --armenus-gap: 1rem; }
+.armenus-menu__section { margin: 0 0 calc(var(--armenus-gap) * 2.5); }
+.armenus-menu__section--sub { margin-top: calc(var(--armenus-gap) * -1); }
+.armenus-menu__section-title { margin: 0 0 calc(var(--armenus-gap) * .5); }
+.armenus-menu__section-note,
+.armenus-menu__intro,
+.armenus-menu__footer { margin: 0 0 var(--armenus-gap); font-style: italic; }
+.armenus-menu__items { list-style: none; margin: 0; padding: 0; }
+.armenus-menu__item { margin: 0; padding: calc(var(--armenus-gap) * .75) 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.armenus-menu__item:last-child { border-bottom: 0; }
+.armenus-menu__item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25em .5em; }
+.armenus-menu__name { font-weight: 700; }
+.armenus-menu__price { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.armenus-menu__desc { margin: .25em 0 0; }
+.armenus-menu__tags,
+.armenus-menu-legend { list-style: none; margin: 0; padding: 0; display: inline-flex; flex-wrap: wrap; gap: .25em; }
+.armenus-menu__tags li,
+.armenus-menu-legend li { margin: 0; }
+.armenus-menu__tag { display: inline-block; min-width: 1.6em; padding: 0 .3em; border: 1px solid currentColor; border-radius: 3px; font-size: .75em; line-height: 1.5; text-align: center; }
+.armenus-menu-legend { display: flex; gap: .5em 1.25em; }
+.armenus-menu-links ul { list-style: none; margin: 0 0 calc(var(--armenus-gap, 1rem) * 1.5); padding: 0; display: flex; flex-wrap: wrap; gap: .5em; }
+.armenus-menu-links li { margin: 0; }
+.armenus-menu-links a { display: inline-block; padding: .4em .9em; border: 1px solid currentColor; border-radius: 999px; text-decoration: none; }
+.armenus-menu-links a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.armenus-hours { margin: 0 0 1rem; display: grid; grid-template-columns: max-content 1fr; gap: .5em 1.5em; }
+.armenus-hours__row { display: contents; }
+.armenus-hours__days { font-weight: 700; margin: 0; }
+.armenus-hours__times { margin: 0; }
+.armenus-menu-legend { margin: 0 0 1.5rem; }
+.armenus-menu__desc, .armenus-menu__section-note, .armenus-menu__intro, .armenus-menu__footer { text-wrap: pretty; }
+.armenus-menu__title, .armenus-menu__section-title { text-wrap: balance; }
+
+/* Dish photos: the text first in the page (read first), the photo shown beside it. */
+.armenus-menu__item.has-photo { display: grid; grid-template-columns: 1fr 120px; gap: 0 1.25rem; align-items: start; }
+.armenus-menu__photo { margin: 0; }
+.armenus-menu__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+@media (max-width: 600px) {
+	.armenus-menu__item.has-photo { grid-template-columns: 1fr 72px; gap: 0 .75rem; }
+}
+
+/* Featured dishes: cards with the photo on top. */
+.armenus-featured { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; }
+.armenus-featured > .armenus-menu__item { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; }
+.armenus-featured > .armenus-menu__item.has-photo { display: flex; align-items: stretch; }
+.armenus-featured .armenus-menu__photo { order: -1; margin: 0 0 .75rem; }
+.armenus-featured .armenus-menu__img { aspect-ratio: 4 / 3; }
+.armenus-featured .armenus-menu__desc { margin-top: .35em; }
+
+/* Several prices ("Glass $12 / Bottle $48"). */
+.armenus-menu__prices { margin-left: auto; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 .4em; }
+.armenus-menu__prices .armenus-menu__price { margin-left: 0; }
+.armenus-menu__price-label { font-weight: 400; }
+.armenus-menu__price-sep { color: #595959; }
+
+/* "Sold out today": the dish stays listed, with the words "Sold out" (text, not color alone). */
+.armenus-menu__item.is-soldout .armenus-menu__name { text-decoration: line-through; }
+.armenus-menu__soldout { flex-basis: 100%; font-size: .9em; font-weight: 700; color: #a00; }
+
+/* WCAG AAA 2.5.5: standalone links are at least 44px tall. */
+.armenus-print-link a, a.armenus-link { display: inline-flex; align-items: center; min-height: 44px; }
